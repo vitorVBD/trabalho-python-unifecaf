@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>R.M Imobiliária — Orçamento de Aluguel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <div class="shell">
+    <aside class="brand-panel">
+      <div class="brand-panel__glow" aria-hidden="true"></div>
+      <p class="brand-kicker">Imobiliária especializada em locação</p>
+      <h1 class="brand-name">R.M</h1>
+      <p class="brand-tagline">Orçamento de aluguel claro, rápido e sob medida para o seu cliente.</p>
+      <ul class="brand-points">
+        <li>Apartamentos, casas e estúdios</li>
+        <li>Contrato parcelável em até 5x</li>
+        <li>Exportação das 12 parcelas em CSV</li>
+      </ul>
+    </aside>
+
+    <main class="workspace">
+      <header class="workspace__header">
+        <h2>Gerar orçamento</h2>
+        <p>Preencha os dados e veja o valor mensal atualizar na hora.</p>
+      </header>
+
+      <form id="form-orcamento" class="form" novalidate>
+        <section class="block">
+          <h3>Cliente</h3>
+          <label class="field">
+            <span>Nome</span>
+            <input type="text" id="nome" name="nome" placeholder="Ex.: Ana Costa" required autocomplete="name" />
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="possui_criancas" name="possui_criancas" />
+            <span class="toggle__ui" aria-hidden="true"></span>
+            <span class="toggle__label">Cliente possui crianças</span>
+          </label>
+          <p class="hint" id="hint-desconto">Apartamentos sem crianças recebem 5% de desconto no aluguel.</p>
+        </section>
+
+        <section class="block">
+          <h3>Tipo de imóvel</h3>
+          <div class="tipo-grid" role="radiogroup" aria-label="Tipo de imóvel">
+            <label class="tipo">
+              <input type="radio" name="tipo" value="apartamento" checked />
+              <span class="tipo__face">
+                <strong>Apartamento</strong>
+                <em>R$ 700 / 1 quarto</em>
+              </span>
+            </label>
+            <label class="tipo">
+              <input type="radio" name="tipo" value="casa" />
+              <span class="tipo__face">
+                <strong>Casa</strong>
+                <em>R$ 900 / 1 quarto</em>
+              </span>
+            </label>
+            <label class="tipo">
+              <input type="radio" name="tipo" value="estudio" />
+              <span class="tipo__face">
+                <strong>Estúdio</strong>
+                <em>R$ 1.200</em>
+              </span>
+            </label>
+          </div>
+        </section>
+
+        <section class="block" id="opcoes-residencia">
+          <h3>Características</h3>
+          <div class="row">
+            <label class="field">
+              <span>Quartos</span>
+              <select id="quartos" name="quartos">
+                <option value="1">1 quarto</option>
+                <option value="2">2 quartos</option>
+              </select>
+            </label>
+            <label class="toggle tight">
+              <input type="checkbox" id="possui_garagem" name="possui_garagem" />
+              <span class="toggle__ui" aria-hidden="true"></span>
+              <span class="toggle__label">Garagem (+R$ 300)</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="block hidden" id="opcoes-estudio">
+          <h3>Estacionamento</h3>
+          <label class="field">
+            <span>Quantidade de vagas</span>
+            <input type="number" id="vagas" name="vagas" min="0" max="20" value="0" />
+          </label>
+          <p class="hint">Pacote de até 2 vagas: R$ 250. Cada vaga extra: R$ 60.</p>
+        </section>
+
+        <section class="block">
+          <h3>Contrato imobiliário</h3>
+          <label class="field">
+            <span>Parcelas do contrato (R$ 2.000)</span>
+            <select id="parcelas" name="parcelas">
+              <option value="1">1x de R$ 2.000,00</option>
+              <option value="2">2x de R$ 1.000,00</option>
+              <option value="3">3x de R$ 666,67</option>
+              <option value="4">4x de R$ 500,00</option>
+              <option value="5" selected>5x de R$ 400,00</option>
+            </select>
+          </label>
+        </section>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Calcular orçamento</button>
+          <button type="button" id="btn-csv" class="btn btn-ghost" disabled>Baixar CSV (12 meses)</button>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </form>
+
+      <aside class="resultado" id="resultado" hidden>
+        <div class="resultado__top">
+          <p class="resultado__label">Aluguel mensal</p>
+          <p class="resultado__valor" id="resultado-aluguel">R$ 0,00</p>
+          <p class="resultado__meta" id="resultado-meta"></p>
+        </div>
+        <ul class="composicao" id="composicao"></ul>
+        <div class="resultado__contrato" id="resultado-contrato"></div>
+        <div class="tabela-wrap">
+          <table class="tabela" id="tabela-parcelas">
+            <thead>
+              <tr>
+                <th>Mês</th>
+                <th>Aluguel</th>
+                <th>Contrato</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

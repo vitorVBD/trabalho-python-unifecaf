@@ -1,0 +1,8 @@
+orcamentos/
+__pycache__/
+*.pyc
+.Python
+.venv/
+venv/
+*.csv
+.DS_Store

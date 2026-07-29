@@ -1,0 +1,88 @@
+%PDF-1.4
+1 0 obj<< /Type /Catalog /Pages 2 0 R >>endobj
+2 0 obj<< /Type /Pages /Kids [3 0 R] /Count 1 >>endobj
+3 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>endobj
+4 0 obj<< /Length 2790 >>stream
+BT
+/F1 11 Tf
+14 TL
+50 800 Td
+(PARTE TEORICA - Fluxograma e Estrutura Logica) Tj
+T* () Tj
+T* (Disciplina: Algorithmic Thinking & Introduction to OOP) Tj
+T* (Projeto: Orcamento de Aluguel - Imobiliaria R.M) Tj
+T* () Tj
+T* (1. OBJETIVO) Tj
+T* (Automatizar a geracao de orcamentos de aluguel mensal para) Tj
+T* (casas, apartamentos e estudios, aplicando regras de preco,) Tj
+T* (adicionais, descontos e parcelamento do contrato.) Tj
+T* () Tj
+T* (2. PENSAMENTO ALGORITMICO) Tj
+T* (O problema foi decomposto em: Entrada -> Processamento -> Saida.) Tj
+T* (1\) Coletar dados do cliente e do imovel) Tj
+T* (2\) Calcular aluguel conforme regras comerciais) Tj
+T* (3\) Exibir orcamento e exportar CSV com 12 parcelas) Tj
+T* () Tj
+T* (PSEUDOCODIGO:) Tj
+T* (INICIO) Tj
+T* (  ENQUANTO usuario desejar gerar orcamento FACA) Tj
+T* (    ler dados do cliente) Tj
+T* (    escolher tipo de imovel) Tj
+T* (    ler caracteristicas \(quartos/garagem/vagas\)) Tj
+T* (    ler parcelas do contrato \(1 a 5\)) Tj
+T* (    calcular aluguel e contrato) Tj
+T* (    exibir resumo) Tj
+T* (    SE confirmado ENTAO gerar CSV FIM SE) Tj
+T* (  FIM ENQUANTO) Tj
+T* (FIM) Tj
+T* () Tj
+T* (3. FLUXOGRAMA \(descricao textual\)) Tj
+T* ([Inicio] -> [Cadastrar cliente] -> {Tipo de imovel?}) Tj
+T* (  - Apartamento/Casa: ler quartos e garagem) Tj
+T* (  - Estudio: ler vagas de estacionamento) Tj
+T* (-> [Parcelas do contrato] -> [Calcular aluguel]) Tj
+T* (-> {Apto sem criancas?} Sim: desconto 5%) Tj
+T* (-> [Exibir orcamento] -> {Gerar CSV?} -> {Novo?} -> [Fim]) Tj
+T* () Tj
+T* (4. ESTRUTURA ORIENTADA A OBJETOS) Tj
+T* (Cliente     - nome e se possui criancas) Tj
+T* (Imovel      - classe abstrata \(contrato R$ 2000\)) Tj
+T* (Apartamento - base 700, +200 \(2q\), +300 garagem, -5%) Tj
+T* (Casa        - base 900, +250 \(2q\), +300 garagem) Tj
+T* (Estudio     - base 1200, estacionamento 250/2 vagas +60) Tj
+T* (Orcamento   - une cliente+imovel, resumo e CSV) Tj
+T* () Tj
+T* (Principios aplicados: heranca, encapsulamento e polimorfismo.) Tj
+T* () Tj
+T* (5. REGRAS DE NEGOCIO) Tj
+T* (Apartamento 1 quarto ........ R$ 700,00) Tj
+T* (Casa 1 quarto ............... R$ 900,00) Tj
+T* (Estudio ..................... R$ 1.200,00) Tj
+T* (Apto 2 quartos .............. + R$ 200,00) Tj
+T* (Casa 2 quartos .............. + R$ 250,00) Tj
+T* (Garagem \(apto/casa\) ......... + R$ 300,00) Tj
+T* (Estacionamento estudio ...... R$ 250,00 \(ate 2 vagas\)) Tj
+T* (Vaga extra estudio .......... + R$ 60,00) Tj
+T* (Desconto apto sem criancas .. 5%) Tj
+T* (Contrato imobiliario ........ R$ 2.000,00 \(ate 5x\)) Tj
+T* () Tj
+T* (6. CONCLUSAO) Tj
+T* (O projeto demonstra pensamento algoritmico \(decomposicao e) Tj
+T* (sequencia logica\) e orientacao a objetos \(abstracao, heranca) Tj
+T* (e polimorfismo\) aplicados a um problema real de imobiliaria.) Tj
+ET
+endstream
+endobj
+5 0 obj<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000056 00000 n 
+0000000111 00000 n 
+0000000235 00000 n 
+0000003075 00000 n 
+trailer<< /Size 6 /Root 1 0 R >>
+startxref
+3143
+%%EOF
